@@ -1,0 +1,14 @@
+# environments & secrets
+.venv/
+.env
+.env.*
+!.env.example
+# local data
+*.db
+*.db-wal
+*.db-shm
+# caches / OS
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,15 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+pydantic-settings>=2.3
+email-validator>=2.1
+cryptography>=42
+pyjwt>=2.8
+argon2-cffi>=23.1
+httpx>=0.27
+jinja2>=3.1
+python-multipart>=0.0.9
+psycopg[binary]>=3.1   # production Postgres driver
+pytest>=8
+respx>=0.21
