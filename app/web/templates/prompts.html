@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Prompts · AEO Tracker{% endblock %}
+{% block content %}
+<h1>Prompts</h1>
+<section class="card">
+  <h2>Add a question</h2>
+  <form id="prompt-form" class="row wrap">
+    <input name="code" placeholder="CAT-01" required maxlength="40" pattern="[A-Za-z0-9_\-]+" class="w-code">
+    <input name="text" placeholder="Which is the best organic jaggery brand in India?" required maxlength="1000" class="grow">
+    <select name="intent"><option>category</option><option>problem</option><option>comparison</option><option>brand</option><option>purchase</option></select>
+    <button type="submit">Add</button>
+  </form>
+  <details><summary>Import CSV</summary>
+    <p class="muted">Headers: <code>prompt_id,prompt,intent,active</code>. Existing codes are updated.</p>
+    <input type="file" id="csv-file" accept=".csv,text/csv"> <button id="csv-import" class="secondary">Import</button>
+  </details>
+</section>
+<section class="card"><div id="prompt-count" class="muted"></div><div id="prompt-list" class="table-wrap"></div></section>
+{% endblock %}

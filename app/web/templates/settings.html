@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block title %}Settings · AEO Tracker{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<section class="card">
+  <h2>API keys (bring your own)</h2>
+  <p class="muted">Keys are encrypted at rest (AES-256-GCM), checked with the provider when saved, and never shown again. Only the last 4 characters are displayed. Usage is billed to your own provider account.</p>
+  <div id="keys"></div>
+</section>
+<form id="settings-form">
+<section class="card">
+  <h2>Brand</h2>
+  <div class="grid2">
+    <label>Brand name<input name="brand_name" required maxlength="200"></label>
+    <label>Website domain<input name="brand_domain" placeholder="dhampurgreen.com" maxlength="200"></label>
+    <label>Other names AI may use (one per line)<textarea name="brand_aliases" rows="4" placeholder="Dhampur&#10;DG&#10;Dhampur Sugar"></textarea></label>
+    <label>Competitors (one per line)<textarea name="competitors" rows="4" placeholder="Two Brothers&#10;Organic Tattva"></textarea></label>
+  </div>
+</section>
+<section class="card">
+  <h2>AI platforms to track</h2>
+  <p class="muted">Each question is asked on every ticked platform with web search on. A saved key is needed for each.</p>
+  <div id="platforms"></div>
+  <h2>Reader model</h2>
+  <p class="muted">A cheap model that turns each answer into structured facts.</p>
+  <div class="grid2">
+    <label>Provider<select name="reader_provider" id="reader-provider"></select></label>
+    <label>Model<input name="reader_model" id="reader-model" list="reader-models" maxlength="100"><datalist id="reader-models"></datalist><small class="muted" id="reader-note"></small></label>
+  </div>
+</section>
+<section class="card">
+  <h2>Run settings</h2>
+  <div class="grid3">
+    <label>Tries per question<input name="samples_per_prompt" type="number" min="1" max="10"></label>
+    <label>Max calls per run (budget guard)<input name="max_calls_per_run" type="number" min="1" max="5000"></label>
+    <label>Alert when change exceeds (points)<input name="alert_threshold_pts" type="number" min="1" max="50" step="0.5"></label>
+    <label class="check"><input name="schedule_enabled" type="checkbox"> Run automatically every week</label>
+    <label>Day<select name="schedule_weekday"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
+    <label>Hour (UTC)<input name="schedule_hour_utc" type="number" min="0" max="23"></label>
+  </div>
+  <p id="plan-note" class="muted"></p>
+</section>
+<button type="submit">Save settings</button>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AEO Tracker{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body data-page="{{ page }}">
+<header class="top">
+  <a class="logo" href="/">AEO Tracker</a>
+  <nav id="nav" hidden>
+    <a href="/">Dashboard</a><a href="/runs">Runs</a><a href="/prompts">Prompts</a><a href="/settings">Settings</a>
+    <span id="who" class="muted"></span><button id="logout" class="link">Log out</button>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

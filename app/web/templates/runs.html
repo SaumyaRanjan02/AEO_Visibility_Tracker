@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Runs · AEO Tracker{% endblock %}
+{% block content %}
+<div class="row between"><h1>Runs</h1><button id="start-run">Start run now</button></div>
+<section class="card"><div id="run-list" class="table-wrap"></div></section>
+<section class="card" id="run-detail" hidden><h2 id="rd-title"></h2><div id="rd-body"></div></section>
+{% endblock %}

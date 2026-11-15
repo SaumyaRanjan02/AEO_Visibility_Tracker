@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Sign in · AEO Tracker{% endblock %}
+{% block content %}
+<div class="auth">
+  <section class="card">
+    <h1>Sign in</h1>
+    <form id="login-form">
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+  <section class="card">
+    <h1>Create workspace</h1>
+    <form id="register-form">
+      <label>Company<input name="company_name" required maxlength="200"></label>
+      <label>Brand to track<input name="brand_name" required maxlength="200" placeholder="Dhampur Green"></label>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required>
+        <small class="muted">10+ characters, upper and lower case, a digit.</small></label>
+      <button type="submit">Create account</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Dashboard · AEO Tracker{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1 id="dash-title">AI visibility</h1>
+  <div class="row">
+    <label class="inline">Platform <select id="platform-filter"><option value="all">All</option></select></label>
+    <a class="button secondary" href="/api/export/metrics.csv">Export CSV</a>
+  </div>
+</div>
+<p id="empty" class="card" hidden>No results yet. Add API keys and prompts in <a href="/settings">Settings</a>, then start a run from <a href="/runs">Runs</a>.</p>
+<div id="dash" hidden>
+  <div id="alert" class="alert" hidden></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <section class="card"><h2>Unprompted mention rate by run</h2><div id="trend" class="chart"></div><div id="legend" class="legend"></div></section>
+    <section class="card"><h2>Top cited websites</h2><div id="cites"></div></section>
+  </div>
+  <section class="card"><h2>Mention rate by question type</h2><div id="intents" class="table-wrap"></div></section>
+  <section class="card"><h2>Gap questions (competitors named, you're not)</h2><ul id="gaps" class="gaps"></ul></section>
+</div>
+{% endblock %}
