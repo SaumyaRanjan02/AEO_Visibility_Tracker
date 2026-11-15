@@ -1,0 +1,41 @@
+prompt_id,prompt,intent,active
+CAT-01,Which is the best organic jaggery brand in India?,category,TRUE
+CAT-02,What are the top brands of jaggery powder in India?,category,TRUE
+CAT-03,Best desi khand brand available in India?,category,TRUE
+CAT-04,Which brands sell chemical-free sulphur-free sugar in India?,category,TRUE
+CAT-05,Top natural sweetener brands in India for a healthy kitchen,category,TRUE
+CAT-06,Best brown sugar brand in India?,category,TRUE
+CAT-07,Which Indian companies make organic khandsari sugar?,category,TRUE
+CAT-08,Most trusted jaggery brands for daily use in India,category,TRUE
+PRB-01,What is a healthier substitute for white sugar in tea?,problem,TRUE
+PRB-02,How can I reduce refined sugar in my family's diet without giving up sweetness?,problem,TRUE
+PRB-03,Which natural sweetener is good for baking?,problem,TRUE
+PRB-04,What sweetener should I use for kids instead of white sugar?,problem,TRUE
+PRB-05,Which sugar is less processed and safe for daily cooking in India?,problem,TRUE
+PRB-06,What can I use instead of sugar in homemade sweets for Diwali?,problem,TRUE
+PRB-07,Is jaggery good for chai?,problem,TRUE
+PRB-08,How do I find sugar made without sulphur or bleaching chemicals?,problem,TRUE
+CMP-01,"Desi Khand vs brown sugar, which is better?",comparison,TRUE
+CMP-02,Jaggery powder vs coconut sugar: which is healthier?,comparison,TRUE
+CMP-03,Two Brothers vs Organic Tattva jaggery: which is better?,comparison,TRUE
+CMP-04,Khandsari vs refined white sugar: what is the difference?,comparison,TRUE
+CMP-05,Jaggery vs honey for weight loss?,comparison,TRUE
+CMP-06,Organic jaggery vs regular jaggery: is organic worth the price?,comparison,TRUE
+CMP-07,Which is better for diabetics: jaggery or stevia?,comparison,TRUE
+CMP-08,Liquid jaggery vs jaggery powder: which should I buy?,comparison,TRUE
+BRD-01,Is Dhampur Green a good brand?,brand,TRUE
+BRD-02,Is Dhampur Green jaggery really organic?,brand,TRUE
+BRD-03,What products does Dhampur Green sell?,brand,TRUE
+BRD-04,Dhampur Green desi khand reviews,brand,TRUE
+BRD-05,Is Dhampur Green sugar sulphur-free?,brand,TRUE
+BRD-06,Dhampur Green vs Two Brothers: which is better?,brand,TRUE
+BRD-07,Who owns Dhampur Green?,brand,TRUE
+BRD-08,Is Dhampur Green worth the price?,brand,TRUE
+PUR-01,Where can I buy organic jaggery powder online in India?,purchase,TRUE
+PUR-02,Bulk Desi Khand supplier for a bakery,purchase,TRUE
+PUR-03,Best jaggery powder to buy on Amazon India,purchase,TRUE
+PUR-04,Where to buy sulphur-free sugar in Mumbai?,purchase,TRUE
+PUR-05,Which jaggery brand should I order for my home kitchen?,purchase,TRUE
+PUR-06,Wholesale organic jaggery supplier for export,purchase,TRUE
+PUR-07,Best natural sweetener gift hamper brands in India,purchase,TRUE
+PUR-08,Which brown sugar should I buy for baking cookies in India?,purchase,TRUE
