@@ -33,7 +33,8 @@ re-queued run skips work that's already done.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-cp .env.example .env          # set AEO_MOCK_PROVIDERS=true to try it without any keys
+cp .env.example .env          # then fill in AEO_SECRET_KEY and AEO_ENCRYPTION_KEYS (commands are in the file)
+# set AEO_MOCK_PROVIDERS=true to try it without any provider keys
 uvicorn app.main:app --port 8000
 ```
 
@@ -50,6 +51,7 @@ Run the tests with `pytest -q`. They need no network, because provider responses
 |---|---|
 | Tenant isolation | Every tenant table carries `tenant_id`. Routes scope through `Ctx.tenant_id` only, and foreign rows return 404. Covered by `tests/test_security.py`. |
 | BYOK secrets | AES-256-GCM, with the AAD bound to (tenant, provider). Only ciphertext and last 4 characters are stored, and keys are never returned or logged. Provider error messages are scrubbed of the key. |
+| No hardcoded secrets | Secret key, encryption keys and provider API endpoints come only from `.env`, which is git-ignored. The app refuses to start if any is missing or weak, and a test fails if a secret or endpoint appears in `app/`. |
 | Key rotation | `AEO_ENCRYPTION_KEYS="v2:...,v1:..."`. The first key encrypts and all of them decrypt. |
 | Key validation | Each key is checked against the provider on save, and can be re-tested from the UI. |
 | Auth | Argon2 password hashes. Signed session JWT in an HttpOnly SameSite=Lax cookie. Logout revokes all sessions through `session_version`. Lockout after repeated failures. Rate-limited login and registration. |

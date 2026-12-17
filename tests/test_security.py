@@ -77,3 +77,27 @@ def test_member_cannot_change_settings(client):
     client.headers["x-csrf-token"] = client.cookies.get("aeo_csrf")
     assert client.get("/api/settings").status_code == 200
     assert client.put("/api/keys/mock", json={"api_key": "mock-key-xxxx"}).status_code == 403
+
+
+def test_config_refuses_missing_or_weak_secrets(monkeypatch):
+    import pytest
+    from pydantic import ValidationError
+    from app.config import Settings
+    monkeypatch.delenv("AEO_SECRET_KEY", raising=False)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+    monkeypatch.setenv("AEO_SECRET_KEY", "short")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+    monkeypatch.setenv("AEO_SECRET_KEY", "x" * 40)
+    monkeypatch.setenv("AEO_OPENAI_BASE_URL", "http://insecure.example")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+
+
+def test_no_hardcoded_secrets_or_endpoints():
+    import pathlib, re
+    root = pathlib.Path(__file__).parent.parent / "app"
+    pat = re.compile(r"https://api\.|googleapis\.com|change-me|sk-[A-Za-z0-9]{20}|AIza[0-9A-Za-z_-]{20}")
+    hits = [str(p) for p in root.rglob("*.py") if pat.search(p.read_text())]
+    assert hits == []

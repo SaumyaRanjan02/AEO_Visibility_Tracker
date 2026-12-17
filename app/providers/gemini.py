@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from app.config import get_settings
 from app.providers.base import Answer, Provider
 
-BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+def _base() -> str:
+    return get_settings().gemini_base_url
+
 
 
 def _hdr(key: str) -> Dict[str, str]:
@@ -19,7 +23,7 @@ class GeminiProvider(Provider):
     key_hint = "Create at aistudio.google.com/apikey."
 
     def _generate(self, model: str, key: str, body: dict) -> dict:
-        return self._post("%s/models/%s:generateContent" % (BASE, model), key, body, _hdr(key))
+        return self._post("%s/models/%s:generateContent" % (_base(), model), key, body, _hdr(key))
 
     def ask(self, question: str, model: str, api_key: str) -> Answer:
         data = self._generate(model, api_key, {"contents": [{"parts": [{"text": question}]}],
@@ -51,10 +55,10 @@ class GeminiProvider(Provider):
         return Answer(text, [], u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0))
 
     def validate(self, api_key: str) -> None:
-        self._request("GET", BASE + "/models", api_key, headers=_hdr(api_key))
+        self._request("GET", _base() + "/models", api_key, headers=_hdr(api_key))
 
     def list_models(self, api_key: str) -> List[str]:
-        data = self._request("GET", BASE + "/models?pageSize=1000", api_key, headers=_hdr(api_key))
+        data = self._request("GET", _base() + "/models?pageSize=1000", api_key, headers=_hdr(api_key))
         out = []
         for m in data.get("models", []) or []:
             name = (m.get("name") or "").replace("models/", "")

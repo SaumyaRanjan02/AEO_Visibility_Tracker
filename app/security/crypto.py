@@ -25,12 +25,7 @@ class CryptoError(Exception):
 def _keys() -> Tuple[str, Dict[str, bytes]]:
     keys = get_settings().parsed_encryption_keys()
     if not keys:
-        if get_settings().is_prod:
-            raise CryptoError("no encryption keys configured")
-        # dev fallback derived from the (dev) secret so local runs work with zero setup
-        import hashlib
-        k = hashlib.sha256(("dev-enc:" + get_settings().secret_key).encode()).digest()
-        return "dev", {"dev": k}
+        raise CryptoError("no encryption keys configured")
     return keys[0][0], {v: k for v, k in keys}
 
 

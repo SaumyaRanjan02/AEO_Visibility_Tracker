@@ -7,6 +7,11 @@ os.environ.update({
     "AEO_ENV": "test", "AEO_RUN_WORKER": "false", "AEO_MOCK_PROVIDERS": "true",
     "AEO_ENCRYPTION_KEYS": "v1:" + base64.urlsafe_b64encode(b"k" * 32).decode(),
     "AEO_CALL_DELAY_S": "0", "AEO_RETRY_BACKOFF_S": "0",
+    "AEO_SECRET_KEY": "test-secret-key-for-unit-tests-only-0123456789",
+    "AEO_OPENAI_BASE_URL": "https://api.openai.com/v1",
+    "AEO_PERPLEXITY_BASE_URL": "https://api.perplexity.ai",
+    "AEO_ANTHROPIC_BASE_URL": "https://api.anthropic.com/v1",
+    "AEO_GEMINI_BASE_URL": "https://generativelanguage.googleapis.com/v1beta",
 })
 
 

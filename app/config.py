@@ -7,15 +7,20 @@ from typing import Dict, List, Tuple
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-_DEV_SECRET = "change-me-dev-only-change-me-dev-only"
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="AEO_", env_file=".env", extra="ignore")
 
     env: str = "development"
-    secret_key: str = _DEV_SECRET
-    encryption_keys: str = ""  # "v1:<b64>,v2:<b64>"
+    # Secrets: REQUIRED, read only from the environment / .env (never hardcoded).
+    secret_key: str
+    encryption_keys: str  # "v1:<b64>,v2:<b64>"; first entry encrypts
+    # Provider API endpoints (from .env; override for proxies/regional endpoints).
+    openai_base_url: str
+    perplexity_base_url: str
+    anthropic_base_url: str
+    gemini_base_url: str
     database_url: str = "sqlite:///./aeo.db"
     cookie_secure: bool = False
     allow_registration: bool = True
@@ -46,11 +51,16 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _check(self) -> "Settings":
+        if len(self.secret_key) < 32 or self.secret_key.startswith("change"):
+            raise ValueError("AEO_SECRET_KEY must be a random value of 32+ characters (see .env.example)")
+        if not self.parsed_encryption_keys():
+            raise ValueError("AEO_ENCRYPTION_KEYS must be set (see .env.example)")
+        for name in ("openai", "perplexity", "anthropic", "gemini"):
+            url = getattr(self, name + "_base_url")
+            if not url.startswith("https://"):
+                raise ValueError("AEO_%s_BASE_URL must be an https:// URL" % name.upper())
+            setattr(self, name + "_base_url", url.rstrip("/"))
         if self.is_prod:
-            if self.secret_key == _DEV_SECRET or len(self.secret_key) < 32:
-                raise ValueError("AEO_SECRET_KEY must be set (32+ chars) in production")
-            if not self.encryption_keys:
-                raise ValueError("AEO_ENCRYPTION_KEYS must be set in production")
             if not self.cookie_secure:
                 raise ValueError("AEO_COOKIE_SECURE must be true in production")
             if self.mock_providers:

@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from typing import Dict
 
+from app.config import get_settings
 from app.providers.base import Answer, Provider
 
-URL = "https://api.perplexity.ai/chat/completions"
+
+def _url() -> str:
+    return get_settings().perplexity_base_url + "/chat/completions"
+
 
 
 def _hdr(key: str) -> Dict[str, str]:
@@ -20,7 +24,7 @@ class PerplexityProvider(Provider):
     can_read = False  # search-grounded models are a poor fit for strict extraction
 
     def ask(self, question: str, model: str, api_key: str) -> Answer:
-        data = self._post(URL, api_key, {"model": model,
+        data = self._post(_url(), api_key, {"model": model,
                                          "messages": [{"role": "user", "content": question}]},
                           _hdr(api_key))
         text = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content", "") or ""
@@ -34,5 +38,5 @@ class PerplexityProvider(Provider):
         raise NotImplementedError("perplexity is not used as a reader")
 
     def validate(self, api_key: str) -> None:
-        self._post(URL, api_key, {"model": self.default_model, "max_tokens": 1,
+        self._post(_url(), api_key, {"model": self.default_model, "max_tokens": 1,
                                   "messages": [{"role": "user", "content": "ping"}]}, _hdr(api_key))

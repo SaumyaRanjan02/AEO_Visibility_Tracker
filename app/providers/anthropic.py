@@ -2,9 +2,13 @@ from __future__ import annotations
 
 from typing import Dict, List
 
+from app.config import get_settings
 from app.providers.base import Answer, Provider
 
-BASE = "https://api.anthropic.com/v1"
+
+def _base() -> str:
+    return get_settings().anthropic_base_url
+
 
 
 def _hdr(key: str) -> Dict[str, str]:
@@ -19,7 +23,7 @@ class AnthropicProvider(Provider):
     key_hint = "Starts with sk-ant-. Create at console.anthropic.com. Web search must be enabled for your org."
 
     def ask(self, question: str, model: str, api_key: str) -> Answer:
-        data = self._post(BASE + "/messages", api_key, {
+        data = self._post(_base() + "/messages", api_key, {
             "model": model, "max_tokens": 1500,
             "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
             "messages": [{"role": "user", "content": question}],
@@ -40,7 +44,7 @@ class AnthropicProvider(Provider):
                       u.get("input_tokens", 0), u.get("output_tokens", 0))
 
     def complete_json(self, system: str, user: str, model: str, api_key: str) -> Answer:
-        data = self._post(BASE + "/messages", api_key, {
+        data = self._post(_base() + "/messages", api_key, {
             "model": model, "max_tokens": 1500, "temperature": 0, "system": system,
             "messages": [{"role": "user", "content": user}, {"role": "assistant", "content": "{"}],
         }, _hdr(api_key))
@@ -49,8 +53,8 @@ class AnthropicProvider(Provider):
         return Answer(text, [], u.get("input_tokens", 0), u.get("output_tokens", 0))
 
     def validate(self, api_key: str) -> None:
-        self._request("GET", BASE + "/models", api_key, headers=_hdr(api_key))
+        self._request("GET", _base() + "/models", api_key, headers=_hdr(api_key))
 
     def list_models(self, api_key: str) -> List[str]:
-        data = self._request("GET", BASE + "/models?limit=100", api_key, headers=_hdr(api_key))
+        data = self._request("GET", _base() + "/models?limit=100", api_key, headers=_hdr(api_key))
         return [m["id"] for m in data.get("data", []) or [] if m.get("id")]
